@@ -1,1100 +1,132 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-
-    <title>Anastasiia Yamkova - Project Lead & Delivery Consultant</title>
-
-    <meta
-      name="description"
-      content="Anastasiia Yamkova - Project Lead & Delivery Consultant"
-    />
-    <meta name="author" content="pixelcave" />
-
-    <!-- Icons -->
-    <link
-      rel="icon"
-      href="https://cdn.pixelcave.com/favicon.svg"
-      sizes="any"
-      type="image/svg+xml"
-    />
-    <link
-      rel="icon"
-      href="https://cdn.pixelcave.com/favicon.png"
-      type="image/png"
-    />
-
-    <!-- Inter + JetBrains Mono web fonts from bunny.net (GDPR compliant) -->
-    <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link
-      href="https://fonts.bunny.net/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Tailwind CSS Play CDN (mostly for development/testing purposes) -->
-    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-
-    <!-- Tailwind CSS v4 Configuration -->
-    <style type="text/tailwindcss">
-      /* Class based dark mode */
-      @custom-variant dark (&:where(.dark, .dark *));
-
-      /* Theme configuration */
-      @theme {
-        /* Fonts */
-        --default-font-family: "Inter";
-        --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-        /* Cream */
-        --color-cream-50: oklch(0.983 0.003 89);
-        --color-cream-100: oklch(0.974 0.004 89);
-        --color-cream-200: oklch(0.948 0.006 90);
-        --color-cream-300: oklch(0.918 0.005 90);
-        --color-cream-400: oklch(0.835 0.008 89);
-        --color-cream-500: oklch(0.677 0.009 89);
-        --color-cream-600: oklch(0.553 0.010 89);
-        --color-cream-700: oklch(0.408 0.007 89);
-        --color-cream-800: oklch(0.288 0.008 89);
-        --color-cream-900: oklch(0.205 0.007 89);
-        --color-cream-950: oklch(0.155 0.005 89);
-
-        /* Brand */
-        --color-brand-50: oklch(0.971 0.014 55);
-        --color-brand-100: oklch(0.929 0.038 60);
-        --color-brand-200: oklch(0.864 0.083 55);
-        --color-brand-300: oklch(0.789 0.142 51);
-        --color-brand-400: oklch(0.704 0.187 43);
-        --color-brand-500: oklch(0.636 0.225 36);
-        --color-brand-600: oklch(0.563 0.193 36);
-        --color-brand-700: oklch(0.470 0.158 38);
-        --color-brand-800: oklch(0.372 0.124 39);
-        --color-brand-900: oklch(0.281 0.092 39);
-        --color-brand-950: oklch(0.183 0.061 41);
-
-        /* Timeline pastels */
-        --color-peach: oklch(0.769 0.064 41);
-        --color-mint: oklch(0.786 0.063 144);
-        --color-azure: oklch(0.766 0.062 246);
-        --color-lavender: oklch(0.738 0.072 297);
-        --color-gold: oklch(0.633 0.111 65);
-      }
-    </style>
-
-    <!-- Alpine.js -->
-    <script
-      defer
-      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
-    ></script>
-
-    <!-- Alpine.js (x-cloak) -->
-    <style>
-      [x-cloak] {
-        display: none !important;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Page Container -->
-    <div
-      x-data="{
-        darkMode: false,
-        toggleDarkMode() {
-          this.darkMode = ! this.darkMode;
-          if (this.darkMode) {
-            document.body.parentNode.classList.add('dark');
-          } else {
-            document.body.parentNode.classList.remove('dark');
-          }
-        }
-      }"
-      class="min-h-dvh min-w-[320px] bg-cream-100 text-cream-900 dark:bg-cream-950 dark:text-cream-200"
-    >
-      <!-- Top Nav -->
-      <header class="border-b border-cream-300 dark:border-white/10">
-        <div
-          class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-10"
-        >
-                  <!-- Wordmark -->
-          <a
-            href="javascript:void(0)"
-            class="inline-flex items-baseline gap-1 font-medium tracking-tight"
-          >
-            anastasiia.yamkova
-          </a>
-          <!-- END Wordmark -->
-
-          <!-- Right side: nav + actions -->
-          <div class="flex items-center gap-2 sm:gap-5">
-            <nav class="hidden items-center gap-6 md:flex">
-              <a
-                href="#about"
-                class="text-sm font-medium text-cream-700 hover:text-cream-900 dark:text-cream-500 dark:hover:text-white"
-                >About</a
-              >
-              <a
-                href="#experience"
-                class="text-sm font-medium text-cream-700 hover:text-cream-900 dark:text-cream-500 dark:hover:text-white"
-                >Experience</a
-              >
-              <a
-                href="#projects"
-                class="text-sm font-medium text-cream-700 hover:text-cream-900 dark:text-cream-500 dark:hover:text-white"
-                >Projects</a
-              >
-              <a
-                href="#contact"
-                class="text-sm font-medium text-cream-700 hover:text-cream-900 dark:text-cream-500 dark:hover:text-white"
-                >Contact</a
-              >
-            </nav>
-
-            <!-- Toggle Dark Mode -->
-            <button
-              x-on:click="toggleDarkMode()"
-              type="button"
-              class="inline-flex size-9 items-center justify-center rounded-md text-cream-700 hover:text-cream-900 dark:text-cream-500 dark:hover:text-white"
-              aria-label="Toggle theme"
-            >
-              <svg
-                x-show="!darkMode"
-                x-cloak
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="inline-block size-5"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-              <svg
-                x-show="darkMode"
-                x-cloak
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="inline-block size-5"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            </button>
-
-            <!-- Download CTA (ink button) -->
-            <a
-              href="assets/CV Anastasiia Yamkova.pdf"
-              class="inline-flex h-11 items-center gap-2 rounded-md bg-cream-900 px-5 text-sm font-medium text-cream-100 hover:bg-cream-800 dark:bg-white dark:text-cream-950 dark:hover:bg-white/90"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-4"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" x2="12" y1="15" y2="3" />
-              </svg>
-              <span class="hidden sm:inline">Download CV</span>
-              <span class="sm:hidden">CV</span>
-            </a>
-          </div>
-        </div>
-      </header>
-      <!-- END Top Nav -->
-
-      <main class="mx-auto max-w-6xl px-5 lg:px-10">
-        <!-- Hero band -->
-        <section class="border-b border-cream-300 py-20 dark:border-white/10">
-          <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <!-- Left: identity -->
-            <div class="lg:col-span-7">
-              <span
-                class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-              >
-                <span class="size-1.5 rounded-full bg-brand-500"></span>
-                Available for work · Poland
-              </span>
-              <h1
-                class="mt-6 text-4xl font-normal leading-[1.05] tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-7xl"
-              >
-                Anastasiia Yamkova<span class="text-brand-500">.</span>
-              </h1>
-              <p
-                class="mt-6 max-w-xl text-base/relaxed text-cream-700 dark:text-cream-500"
-              >
-                Dynamic Project & Delivery professional with 10+ years of experience across iGaming, 
-                game development, fintech, and banking. Proven track record of leading cross-functional 
-                teams and delivering complex, multi-platform releases in fast-paced environments.
- 
-              </p>
-
-              <!-- CTAs -->
-              <div class="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#contact"
-                  class="inline-flex h-10 items-center gap-2 rounded-md bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600"
-                >
-                  Get in touch
-                  <svg
-                    xmlns="www.linkedin.com/in/staceyyamkova/"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="size-4"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-                <a
-                  href="#experience"
-                  class="inline-flex h-10 items-center gap-2 rounded-md border border-cream-400 bg-white px-5 text-sm font-medium text-cream-900 hover:bg-cream-50 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/5"
-                >
-                  View experience
-                </a>
-              </div>
-              <!-- END CTAs -->
-
-              <!-- Stat strip -->
-              <dl
-                class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-cream-300 pt-8 dark:border-white/10"
-              >
-                <div>
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Years
-                  </dt>
-                  <dd
-                    class="mt-1 text-[1.625rem] font-normal leading-tight tracking-tight"
-                  >
-                    10+
-                  </dd>
-                </div>
-                <div>
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Projects
-                  </dt>
-                  <dd
-                    class="mt-1 text-[1.625rem] font-normal leading-tight tracking-tight"
-                  >
-                    30+
-                  </dd>
-                </div>
-                <div>
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Clients
-                  </dt>
-                  <dd
-                    class="mt-1 text-[1.625rem] font-normal leading-tight tracking-tight"
-                  >
-                    150
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <!-- END Left: identity -->
-
-            <!-- Right: portrait card -->
-            <div class="lg:col-span-5">
-              <div
-                class="relative overflow-hidden rounded-xl border border-cream-300 bg-white dark:border-white/10 dark:bg-white/5"
-              >
-                <img
-                  src="assets/profile.jpg"
-                  class="aspect-4/5 w-full object-cover"
-                  alt="Anastasiia Yamkova portrait"
-                />
-                <!-- Caption pill overlay -->
-                <div class="absolute top-4 left-4 right-4 flex justify-between">
-                  <span
-                    class="inline-flex items-center gap-1.5 rounded-full bg-white/95/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100 backdrop-blur"
-                  >
-                    <span class="size-1.5 rounded-full bg-mint"></span>
-                    Online
-                  </span>
-                  <span
-                    class="rounded-full bg-white/95/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100 backdrop-blur"
-                  >
-                    CEST, UTC+2
-                  </span>
-                </div>
-                <!-- END Caption pill overlay -->
-              </div>
-            </div>
-            <!-- END Right: portrait card -->
-          </div>
-        </section>
-        <!-- END Hero -->
-
-        <!-- About / Tech stack as code block -->
-        <section
-          id="about"
-          class="border-b border-cream-300 py-20 dark:border-white/10"
-        >
-          <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >01 · About</span
-              >
-              <h2
-                class="mt-3 text-3xl font-normal leading-tight tracking-tight md:text-4xl"
-              >
-                Simple systems, stronger teams.
-              </h2>
-              <p class="mt-5 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                Specialist in Agile delivery, release management, and end-to-end 
-                product lifecycle execution, with a strong focus on operational efficiency 
-                and measurable business outcomes. Experienced in driving game launches, process 
-                improvements, and stakeholder alignment across global teams.
-              </p>
-            </div>
-            <!-- END Left: about -->
-
-            <!-- Code block -->
-            <div class="min-w-0 lg:col-span-8">
-              <div
-                class="overflow-hidden rounded-xl border border-cream-300 bg-white dark:border-white/10 dark:bg-white/5"
-              >
-                <div
-                  class="flex items-center gap-2 border-b border-cream-300 px-4 py-3 dark:border-white/10"
-                >
-                  <span class="size-2.5 rounded-full bg-peach"></span>
-                  <span class="size-2.5 rounded-full bg-gold"></span>
-                  <span class="size-2.5 rounded-full bg-mint"></span>
-                  <span
-                    class="ml-3 font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >~/about/yamkova.ts</span
-                  >
-                </div>
-                <pre
-                  class="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-relaxed text-cream-900 dark:text-cream-200"
-                ><span class="text-cream-600 dark:text-cream-500">// stack</span>
-<span class="text-gold">const</span> stack = {
-  Project & Delivery: [<span class="text-mint">"Release & Delivery Management"</span>]
-  Methodologies:  [<span class="text-mint">"Scrum"</span>, <span class="text-mint">"Kanban"</span>, <span class="text-mint">"Scrumban"</span>, <span class="text-mint">"Waterfall"</span>]
-  Product:   [<span class="text-mint">"Prioritization"</span>, <span class="text-mint">"Data Analysis"</span>, <span class="text-mint">"Reporting"</span>]
-  Tools:   [<span class="text-mint">"Kibana"</span>, <span class="text-mint">"Jenkins"</span>, <span class="text-mint">"Jira"</span>, <span class="text-mint">"PowerBI"</span>,<span class="text-mint">"Miro"</span>]
-};</pre>
-              </div>
-
-              <!-- Skill timeline pills -->
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-peach/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Continuous Improvement</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-mint/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Workflow Optimization</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-azure/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Client Communication</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-lavender/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Delivery Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-mint/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Program Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-lavender/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Portfolio Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-peach/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Dependency Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-azure/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Risk Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Team Leadership</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Product Operations</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-azure/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Mentoring</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-peach/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Change Management</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-peach/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Agile</span
-                >
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Resource Planning</span
-                >
-              </div>
-              <!-- END Skill timeline pills -->
-            </div>
-            <!-- END Code block -->
-          </div>
-        </section>
-        <!-- END About -->
-
-        <!-- Experience -->
-        <section
-          id="experience"
-          class="border-b border-cream-300 py-20 dark:border-white/10"
-        >
-          <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >02 · Experience</span
-              >
-              <h2
-                class="mt-3 text-3xl font-normal leading-tight tracking-tight md:text-4xl"
-              >
-                A practiced hand.
-              </h2>
-              <p class="mt-5 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                More than ten years of roven track record in leading cross-functional teams, 
-                managing complex game releases, and delivering scalable process improvements 
-                across global, multi-platform environments. 
-              </p>
-            </div>
-
-            <ul class="space-y-3 lg:col-span-8">
-              <li
-                class="rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    PM Coach & Mentor
-                  </h3>
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Dec 2020 - Present</span
-                  >
-                </div>
-                <p class="mt-1 text-sm font-medium text-brand-500">
-                  Hillel IT School 
-                </p>
-                <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                  Mentored 50+ students in Project Management and AI-driven delivery practices,
-                  bridging academic learning with real-world Agile and delivery environments.
-                  Delivered and updated course content aligned with industry trends.
-                  Guided students through practical projects and real-world scenarios.
-                </p>
-              </li>
-
-              <li
-                class="rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Game Configuration Lead (Full-time)
-                  </h3>
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Sep 2021 - Oct 2024</span
-                  >
-                </div>
-                <p class="mt-1 text-sm font-medium text-brand-500">
-                  American Gaming Systems
-                </p>
-                <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                  Led Scrum delivery across multiple streams, managing a team of 7 managers 
-                  and ensuring on-time releases for operators. Implemented delivery tracking metrics,
-                  improving release predictability and reducing delays by ~20%. Scaled configuration 
-                  processes to support growing portfolio, increasing throughput without additional headcount.
-                </p>
-              </li>
-
-              <li
-                class="rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Game Release Coordinator (Full-time)
-                  </h3>
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Nov 2020 - Sep 2021</span
-                  >
-                </div>
-                <p class="mt-1 text-sm font-medium text-brand-500">
-                  American Gaming Systems
-                </p>
-                <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                  Guided multi-platform game launches, ensuring synchronized releases across 
-                  operators. Led cross-functional release execution across Development, QA, 
-                  Product and Operations ensuring stable deployments across multiple jurisdictions.
-                  Reduced release-related incidents by improving pre-release validation and
-                  communication workflows.
-                </p>
-              </li>
-              
-              <li
-                class="rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Project Manager (Full-time)
-                  </h3>
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >2019 - 2020</span
-                  >
-                </div>
-                <p class="mt-1 text-sm font-medium text-brand-500">
-                  DepositPhotos
-                </p>
-                <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                  Restructured flow among 10 departments and cut down paperwork by 75%.
-                  Owned end-to-end process re-engineering initiative improving service 
-                  delivery efficiency across 10 departments. Improved cross-team communication,
-                  reducing delivery blockers and shortening feature delivery cycles.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </section>
-        <!-- END Experience -->
-
-        <!-- Education -->
-        <section class="border-b border-cream-300 py-20 dark:border-white/10">
-          <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >03 · Education</span
-              >
-              <h2
-                class="mt-3 text-3xl font-normal leading-tight tracking-tight md:text-4xl"
-              >
-                The foundation.
-              </h2>
-              <p class="mt-5 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                With a continuous habit of relearning the basics every year.
-              </p>
-            </div>
-
-            <ol
-              class="divide-y divide-cream-300 lg:col-span-8 dark:divide-white/10"
-            >
-              <li class="grid grid-cols-12 gap-4 py-5 first:pt-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >2009 - 2014</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Master's Degree, Foreign Languages and Interpretation
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Taras Shevchenko National University of Kyiv
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Cultivated the skills and knowledge that form the bedrock
-                    of my expertise in translation and interpretation.
-                  </p>
-                </div>
-              <li class="grid grid-cols-12 gap-4 py-5">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >2023 - 2024</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    IELTS Course
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    The London School of English
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Improved my academic English skills, including speaking, writing, 
-                    reading, and listening, while becoming familiar with the exam format 
-                    and effective test-taking strategies.
-                  </p>
-                </div>
-              </li>
-                  <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Dec 2021</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Kanban System Design (KSD)
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Kanban University
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Developed skills in designing Kanban boards, managing flow, 
-                    limiting work in progress, and applying continuous improvement practices.
-                  </p>
-                </div>
-              </li>
-              <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Oct 2024</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Generative AI Overview for Project Managers
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Project Management Institute
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Learned the fundamentals of generative AI, its practical applications in 
-                    project management, and how to use AI tools to improve planning, 
-                    collaboration, and decision-making.
-                  </p>
-                </div>
-              </li>
-                <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Oct 2024</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    AI Infrastructure and Operations (NCA-AIIO)
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    NVIDIA
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Developed knowledge of generative AI technologies and their role
-                    in supporting project delivery, communication, and workflow optimization. 
-                  </p>
-                </div>
-              </li>
-              <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Feb 2026</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Scrum with AI Certified (SAIC)
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Upskill with SCRUMStudy
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Developed knowledge of Agile Scrum frameworks, sprint planning,
-                    team roles, and techniques for managing projects effectively.
-                  </p>
-                </div>
-              </li>
-                             <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Feb 2026</span
-                  >
-                </div>
-                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    Scrum Fundamentals Certified (SFC)
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Upskill with SCRUMStudy
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Developed knowledge of Agile Scrum frameworks, sprint planning,
-                    team roles, and techniques for managing projects effectively.
-                  </p>
-                </div>
-                               </li>
-                             <li class="grid grid-cols-12 gap-4 py-5 last:pb-0">
-                <div class="col-span-12 sm:col-span-3">
-                  <span
-                    class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                    >Dec 2026</span
-                  >
-                </div>
-                                <div class="col-span-12 sm:col-span-9">
-                  <h3
-                    class="text-[1.375rem] font-normal leading-snug tracking-tight"
-                  >
-                    AI Agents from Scratch: Building and Automation
-                  </h3>
-                  <p
-                    class="mt-1 text-sm font-medium text-cream-700 dark:text-cream-500"
-                  >
-                    Hillel IT School
-                  </p>
-                  <p class="mt-3 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                    Developed knowledge of AI agents, their creation and implementation, 
-                    techniques for building intelligent systems to improve efficiency.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </section>
-        <!-- END Education -->
-
-        <!-- Projects -->
-        <section
-          id="projects"
-          class="border-b border-cream-300 py-20 dark:border-white/10"
-        >
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >04 · Projects</span
-              >
-              <h2
-                class="mt-3 text-3xl font-normal leading-tight tracking-tight md:text-4xl"
-              >
-                Selected work.
-              </h2>
-            </div>
-          <div class="mt-10 grid gap-4 md:grid-cols-2">
-            <!-- Project card 1 -->
-            <article
-              class="group flex flex-col rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-            >
-              <div class="flex items-center justify-between">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-lavender/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Java</span
-                >
-                <span class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                  >01</span
-                >
-              </div>
-              <h3
-                class="mt-5 text-[1.375rem] font-normal leading-snug tracking-tight"
-              >
-                Gameiom 
-              </h3>
-              <p class="mt-3 flex-1 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                Recently acquired by AGS, GAMEIOM is a games developer, distributor and 
-                content aggregation company that offers a platform for third party games, 
-                including commissioned content from operators. Dedicated to becoming a leading 
-                online gaming organisation by providing innovative gaming content and solutions, 
-                GAMEIOM provide its unique virtual content, third party games and platform services 
-                to many of the worlds leading online operators including William Hill, Ladbrokes and Corals. 
-              </p>
-            </article>
-            <!-- END Project card 1 -->
-
-            <!-- Project card 2 -->
-            <article
-              class="group flex flex-col rounded-xl border border-cream-300 bg-white p-6 dark:border-white/10 dark:bg-white/5"
-            >
-              <div class="flex items-center justify-between">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-azure/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-tight text-cream-900 dark:text-cream-100"
-                  >Unreal Engine 4</span
-                >
-                <span class="font-mono text-xs text-cream-600 dark:text-cream-500"
-                  >02</span
-                >
-              </div>
-              <h3
-                class="mt-5 text-[1.375rem] font-normal leading-snug tracking-tight"
-              >
-                Twin Soul Game
-              </h3>
-              <p class="mt-3 flex-1 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                Twin Soul is an upcoming cooperative survival horror game, nightmare-like
-                post-Soviet apartment complex. The game emphasizes deep psychological tension,
-                environmental puzzles, and resource scarcity over cheap jump scares. True to
-                its Silent Hill inspirations, the grotesque monsters you encounter serve as
-                physical manifestations of real-world trauma and social issues. Players must
-                work together to exploit enemy behavioral weaknesses, using stealth and clever
-                environments to survive their fractured reality.
-              </p>
-            </article>
-            <!-- END Project card 2 -->
-          </div>
-        </section>
-        <!-- END Projects -->
-
-        <!-- Contact / Social -->
-        <section id="contact" class="py-20">
-          <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >05 · Contact</span
-              >
-              <h2
-                class="mt-3 text-3xl font-normal leading-tight tracking-tight md:text-4xl"
-              >
-                Let's build something quiet and useful.
-              </h2>
-              <p class="mt-5 text-sm/relaxed text-cream-700 dark:text-cream-500">
-                Usually reply within a day.
-              </p>
-              <a
-                href="mailto:yammy.stacy@gmail.com"
-                class="mt-6 inline-flex h-10 items-center gap-2 rounded-md bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600"
-              >
-                yammy.stacy@gmail.com
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-4"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-            <!-- END Left: contact intro -->
-
-            <!-- Contact details list -->
-            <div class="lg:col-span-8">
-              <dl
-                class="grid grid-cols-1 divide-y divide-cream-300 rounded-xl border border-cream-300 bg-white sm:grid-cols-2 sm:divide-y-0 sm:divide-x dark:divide-white/10 dark:border-white/10 dark:bg-white/5"
-              >
-                <div class="p-6">
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Location
-                  </dt>
-                  <dd class="mt-2 font-medium">Poland</dd>
-                </div>
-                <div class="p-6">
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Telegram
-                  </dt>
-                  <dd class="mt-2 font-mono text-sm">@syamkova</dd>
-                </div>
-                <div class="border-t border-cream-300 p-6 dark:border-white/10">
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Work Setups
-                  </dt>
-                  <dd class="mt-2">
-                  <span
-                class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                >Remote, Hybrid or On-site</span
-              >
-                  </dd>
-                </div>
-                <div class="border-t border-cream-300 p-6 dark:border-white/10">
-                  <dt
-                    class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                  >
-                    Email
-                  </dt>
-                  <dd class="mt-2">
-                    <a
-                      href="javascript:void(0)"
-                      class="font-mono text-sm text-cream-900 underline decoration-cream-400 underline-offset-4 hover:decoration-cream-900 dark:text-white dark:decoration-white/30 dark:hover:decoration-white"
-                      >yammy.stacy@gmail.com</a
-                    >
-                  </dd>
-                </div>
-              </dl>
-              <!-- END Contact details list -->
-
-              <!-- Social links -->
-              <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/staceyyamkova/"
-                    class="flex items-center justify-between rounded-xl border border-cream-300 bg-white px-5 py-4 hover:bg-cream-50 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                  >
-                    <div>
-                      <span
-                        class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                        >LinkedIn</span
-                      >
-                      <p class="mt-1 text-sm font-medium">Work profile</p>
-                    </div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-4 text-cream-600 dark:text-cream-500"
-                    >
-                      <path d="M7 7h10v10" />
-                      <path d="M7 17 17 7" />
-                    </svg>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://youtube.com/@staceyknowspm?si=fla1C3lqqlIUqvyU"
-                    class="flex items-center justify-between rounded-xl border border-cream-300 bg-white px-5 py-4 hover:bg-cream-50 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                  >
-                    <div>
-                      <span
-                        class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                        >YouTube</span
-                      >
-                      <p class="mt-1 text-sm font-medium">Work profile</p>
-                    </div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-4 text-cream-600 dark:text-cream-500"
-                    >
-                      <path d="M7 7h10v10" />
-                      <path d="M7 17 17 7" />
-                    </svg>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.facebook.com/yammy.stacy"
-                    class="flex items-center justify-between rounded-xl border border-cream-300 bg-white px-5 py-4 hover:bg-cream-50 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                  >
-                    <div>
-                      <span
-                        class="text-[11px] font-semibold uppercase tracking-[0.08em] text-cream-600 dark:text-cream-500"
-                        >Facebook</span
-                      >
-                      <p class="mt-1 text-sm font-medium">Personal profile</p>
-                    </div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-4 text-cream-600 dark:text-cream-500"
-                    >
-                      <path d="M7 7h10v10" />
-                      <path d="M7 17 17 7" />
-                    </svg>
-                 </a>
-                </li>
-              </ul>
-            </div>
-            <!-- END Social links -->
-          </div>
-        </section>
-        <!-- END Contact / Social -->
-      </main>
-
-      <!-- Footer -->
-      <footer class="border-t border-cream-300 dark:border-white/10">
-        <div
-          class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-8 text-sm text-cream-700 sm:flex-row sm:items-center lg:px-10 dark:text-cream-500"
-        >
-          <p>
-            Resume &copy;
-            <script>
-              document.write(new Date().getFullYear());
-            </script>
-            · Anastasiia Yamkova
-          </p>
-        </div>
-      </footer>
-      <!-- END Footer -->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Анастасія Ямкова — викладачка Project Management, спікерка та лекторка для IT-команд.">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Анастасія Ямкова — Project Management і виступи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Stacey Knows PM — home"><img class="logo-mark" src="logo.png" alt="">Stacey Knows PM<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about" data-i18n="navAbout">Про мене</a>
+      <a href="#program" data-i18n="navCourse">Курс</a>
+      <a href="#speaking" data-i18n="navSpeaking">Виступи</a>
+      <a href="#contact" data-i18n="navContact">Контакти</a>
+    </nav>
+    <div class="top-actions">
+      <button class="text-btn" id="langToggle" aria-label="Switch language">EN</button>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark mode"><span class="theme-icon">☾</span></button>
+      <a class="nav-cta" href="#contact" data-i18n="navInvite">ЗВ’ЯЗАТИСЯ</a>
     </div>
-    <!-- END Page Container -->
-  </body>
+  </header>
+
+  <main id="top">
+    <section class="section about-section" id="about">
+      <div class="section-kicker"><span>01</span><span data-i18n="aboutKicker">МОЇ КУРСИ</span></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 data-i18n="aboutTitle">Спочатку люди.<br><em>Проєкти з метою.</em></h2>
+          <p class="large-copy" data-i18n="aboutLead">Я Анастасія — викладачка Project Management і спікерка. Мій фокус — практичне застосування управлінських знань у реальній роботі.</p>
+          <p data-i18n="aboutBody">Я поєдную фреймворки та інструменти з повсякденними викликами IT-проєктів: комунікацією, плануванням, обсягом робіт, командою, ризиками та delivery. Створюю навчальний досвід, який допомагає перетворювати теорію на впевнені дії.</p>
+          <div class="course-buttons">
+            <a class="button button-red" href="#contact" data-i18n="buyCourse">Придбати відео-курс</a>
+            <a class="button button-red" href="#contact" data-i18n="buyLesson">Придбати окрему лекцію</a>
+          </div>
+        </div>
+        <div class="about-image-wrap">
+          <img src="portrait-hero.webp" alt="Портрет Анастасії Ямкової">
+          <div class="image-caption"><span>ANASTASIIA YAMKOVA</span><span data-i18n="imageCaption">PROJECT MANAGEMENT · ВИСТУПИ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <p data-i18n="strip">ПЕРЕТВОРЮЮ СКЛАДНІ ПРОЄКТИ НА ЗРОЗУМІЛУ ТА КЕРОВАНУ РОБОТУ</p>
+      <span>✳</span>
+      <p data-i18n="strip2">PROJECT MANAGEMENT НА ПРАКТИЦІ</p>
+    </section>
+
+    <section class="course-section" id="program">
+      <div class="section course-inner">
+        <div class="section-kicker light"><span>02</span><span data-i18n="courseKicker">НАВЧАННЯ ЧЕРЕЗ ПРАКТИКУ</span></div>
+        <div class="course-heading">
+          <div><p class="eyebrow red-eyebrow" data-i18n="courseLabel">ВІДЕО-КУРС · БАЗОВИЙ РІВЕНЬ</p><h2 data-i18n="courseTitle">Project Management<br><em>на практиці</em></h2></div>
+          <p class="course-summary" data-i18n="courseSummary">Структурований практичний відео-курс з управління IT-проєктами: 22 заняття з доступом назавжди. Також курс можна пройти індивідуально з викладачем.</p>
+        </div>
+        <div class="course-stats">
+          <div><span data-i18n="statVideo">відео формат</span></div>
+          <div><strong>22</strong><span data-i18n="lessons">заняття</span></div>
+          <div><span data-i18n="statAccess">доступ назавжди</span></div>
+          <div><strong>1:1</strong><span data-i18n="statMentor">можна пройти з викладачем індивідуально</span></div>
+        </div>
+        <div class="learn-block">
+          <h3 data-i18n="learnTitle">Чого ти навчишся</h3>
+          <div class="learn-grid">
+            <div><b>01</b><span data-i18n="learn1">Планувати та структурувати IT-проєкти</span></div>
+            <div><b>02</b><span data-i18n="learn2">Працювати з обсягом, часом, бюджетом і ризиками</span></div>
+            <div><b>03</b><span data-i18n="learn3">Керувати командами та комунікацією зі стейкхолдерами</span></div>
+            <div><b>04</b><span data-i18n="learn4">Застосовувати Agile, Scrum, Kanban і Waterfall</span></div>
+            <div><b>05</b><span data-i18n="learn5">Практично використовувати Jira та Confluence</span></div>
+            <div><b>06</b><span data-i18n="learn6">Застосовувати AI у роботі Project Manager</span></div>
+          </div>
+        </div>
+        <div class="program-head"><h3 data-i18n="programTitle">Програма курсу</h3><span data-i18n="programHint">Відкрий заняття, щоб побачити тему</span></div>
+        <div class="lesson-list" id="lessonList"></div>
+        <div class="certificate">
+          <p data-i18n="certText">Наприкінці курсу Ви отримуєте сертифікат.</p>
+          <img src="certificate.webp?v=8" alt="Приклад сертифіката про проходження курсу" loading="lazy">
+        </div>
+        <div class="tools-line"><span data-i18n="toolsLabel">ІНСТРУМЕНТИ ТА ПІДХОДИ</span><b>Jira</b><b>Confluence</b><b>Kanban</b><b>Waterfall</b><b>Scrum</b></div>
+      </div>
+    </section>
+
+    <section class="section speaking-section" id="speaking">
+      <div class="section-kicker"><span>03</span><span data-i18n="speakingKicker">ДЛЯ IT-КОМПАНІЙ І КОМАНД</span></div>
+      <div class="speaking-grid">
+        <div>
+          <p class="eyebrow red-eyebrow" data-i18n="speakingLabel">ВИСТУПИ · ВОРКШОПИ · ГОСТЬОВІ ЛЕКЦІЇ</p>
+          <h2 data-i18n="speakingTitle">Зробімо вашу<br><em>наступну подію цінною.</em></h2>
+          <p class="large-copy" data-i18n="speakingLead">Проводжу лекції для IT-компаній на теми менеджменту, AI та практик, що формують сучасні команди.</p>
+          <p data-i18n="speakingBody">Формат і теми адаптую до аудиторії, бізнес-контексту та актуальних викликів — від одноденної сесії до гостьової лекції.</p>
+          <a class="button button-red" href="#contact" data-i18n="speakingCta">Обговорити лекцію <span>↗</span></a>
+        </div>
+        <div class="speaking-photo">
+          <img src="london-event.webp" alt="Анастасія на події в Лондоні">
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section contact-inner">
+        <div class="section-kicker light"><span>04</span><span data-i18n="contactKicker">БУДЬМО НА ЗВ’ЯЗКУ</span></div>
+        <div class="contact-main"><h2 data-i18n="contactTitle">Маєш проєкт<br>або ідею<span>?</span></h2><p data-i18n="contactLead">Розкажи, над чим працюєш. Знайдемо формат, щоб навчатися, ділитися досвідом і рухатися вперед.</p></div>
+     <div class="contact-links">
+ <a href="mailto:yammy.stacy@gmail.com">
+  <span>Email</span><b data-i18n="cMail">Написати листа →</b>
+</a>
+  <a href="https://t.me/syamkova" target="_blank" rel="noreferrer">
+    <span>Telegram</span><b data-i18n="cTg">Написати мені →</b>
+  </a>
+  <a href="https://www.linkedin.com/in/staceyyamkova/" target="_blank" rel="noreferrer">
+    <span>LinkedIn</span><b data-i18n="cLi">Додати в контакти →</b>
+  </a>
+  <a href="https://youtube.com/@staceyknowspm?si=fla1C3lqqlIUqvyU" target="_blank" rel="noreferrer">
+    <span>YouTube</span><b data-i18n="cYt">Дивитися →</b>
+  </a>
+  <a href="https://www.facebook.com/yammy.stacy" target="_blank" rel="noreferrer">
+    <span>Facebook</span><b data-i18n="cFb">Підписатися →</b>
+  </a>
+</div>
+          </section>
+</main>
+
+<script src="script.js?v=9"></script>
+</body>
 </html>
